@@ -1,0 +1,9 @@
+# Hall: BG Zehlendorf, Berlin (game 1044, away). Pixellot Air camera (1080p25): a virtual pan
+# cut from a panorama, so the black blind spot below the camera moves with the view at the
+# bottom edge (not an overlay). Hall scoreboard: shown as a picture-in-picture inset bottom left,
+# filmed by a second camera (eval/games/1044_board_template_h1.png, _h2.png: the inset's view
+# shifts at halftime and then cuts off the home tens). Hoops and camera come from calibrate.py
+# per game (<game>_hall.yaml); this file gives only the hall-level settings.
+# camera_mask: fixed overlays as [x0, y0, x1, y1] shares of the frame, left out of the pan
+# matching: the scoreboard inset (75-300 x 855-1012 px) and the "Pixellot Air" logo.
+camera_mask: [[0.03, 0.78, 0.165, 0.945], [0.78, 0.9, 0.99, 0.98]]

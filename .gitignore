@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+.gradle/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.mp4
+*.pt

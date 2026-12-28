@@ -1,0 +1,71 @@
+# Games with scoresheet ground truth, used by eval/gate.py.
+# gt:       timed events (eval/README.md, "Files per game")
+# lag:      optional board lag measurements; without them the gate uses the board window
+# team_map: optional mapping of colour clusters to sheet teams, e.g. {team1: A, team2: B}
+# ignore_before_s: detections before this second are not scored (baskets there have no time)
+# hall, half_s, break_s, floor_points: settings for baba_stats/run_game.py (docs/adding_a_game.md)
+# role:     tune (methods and thresholds may be chosen on it) or holdout (measured only, never
+#           tuned on). Split of 2026-12-23: tune 1086, 1054 (Freibeuter hall), 1038 (a second home
+#           hall, high camera); holdout 1118 (Freibeuter hall), 1080 and 1044 (away halls), so the
+#           held-out games cover a known hall and new ones.
+games:
+  "1080":
+    gt: eval/games/1080_vfl_stade-freibeuter_timed.csv
+    role: holdout
+    hall: halls/stade_vfl.yaml
+    # run_game: where the centre circle meets the centre line, marked by hand on a median background
+    # of 40 frames warped to the pan reference (frame 69720, --ref auto), as for 1086
+    floor_points: [[0.0, 1.8, 637.0, 386.5], [0.0, -1.8, 637.0, 447.0]]
+    # baba_stats.tracking: team1 = white (numbers 12, 15 seen, sheet team A only), team2 = black
+    # (5, 8, 14, 16 seen, team B only); checked by eye on the run_game team sheet (1080_teams.jpg)
+    team_map: {team1: A, team2: B}
+  "1086":
+    gt: eval/games/1086_freibeuter-humanas_timed.csv
+    lag: eval/games/1086_board_lag.csv
+    role: tune
+    hall: halls/freibeuter.yaml
+    ignore_before_s: 61     # board first seen at 61 s, showing 2:7
+    # baba_stats.tracking: team1 = white jerseys ("FREIBEUTER" on the back; numbers 1, 2, 5, 9, 13
+    # seen, sheet team A only), team2 = navy (35, 36, 77, 15 seen, team B only); checked by eye
+    team_map: {team1: A, team2: B}
+  "1054":
+    gt: eval/games/1054_freibeuter-bergedorf_timed.csv
+    role: tune
+    hall: halls/freibeuter.yaml
+    # The video cuts from Q2 4:47 (25:20, 1565 s) straight into Q3 at about 10:00 (32:40, camera
+    # cut at 1567.7 s): end of Q2 and the whole halftime break are not in the video (by eye).
+    half_s: 1568
+    # baba_stats.tracking (white-balanced colours): team1 = white/green (15, 17 seen, sheet team B
+    # only), team2 = black (7, 16 seen, team A only); checked by eye on 1054_teams.jpg.
+    # The referees' light grey shirts share a cluster with part of the white jerseys.
+    team_map: {team1: B, team2: A}
+  "1038":
+    gt: eval/games/1038_freibeuter-wolfenbuettel_timed.csv
+    role: tune
+    hall: halls/freibeuter_2.yaml
+    # baba_stats.tracking: team1 = red (Wolfenbüttel: 3, 6 seen, sheet team B only), team2 = black
+    # (Freibeuter: 8 seen, team A only); checked by eye on 1038_teams.jpg. Side switch found (0.88/0.83).
+    team_map: {team1: B, team2: A}
+  "1118":
+    gt: eval/games/1118_freibeuter-oldenburg_timed.csv
+    role: holdout
+    hall: halls/freibeuter.yaml
+    ignore_before_s: 1150   # board first seen at 1150 s (Q2 7:08, 24:16); Q1 and early Q2 have no times
+    # baba_stats.tracking: team1 = orange (Oldenburg: 2, 6 seen, sheet team B only), team2 = black
+    # (Freibeuter: 5, 19 seen, team A only); checked by eye on 1118_teams.jpg
+    team_map: {team1: B, team2: A}
+  "1044":
+    # gt: the board inset changes its view at halftime, so each half is aligned on its own
+    # (board_h1/h2.npy, 1044_board_seeds_h1/h2.json): H1 = the Q1-Q2 rows, H2 = the last Q2 make
+    # (37:31, start state with free_start, dropped again) + the Q3-Q4 rows; outputs concatenated.
+    gt: eval/games/1044_zehlendorf-freibeuter_timed.csv
+    role: holdout
+    hall: halls/zehlendorf.yaml
+    # calibrate picked two small wall backboards (22.8 m apart with the players' camera height of
+    # 3.3 m); the game hoops are the glass backboards on ceiling arms above the blue keys, checked
+    # by eye on frames 6500, 108500, 122000, 154000 (candidates 0 and 4 of the first run)
+    game_hoops: [[159.3, 220.4], [1810.9, 209.4]]
+    # baba_stats.tracking: team1 = white (Zehlendorf: 4 seen, sheet team A only), team2 = black
+    # (Freibeuter: 20 seen, team B only); checked by eye on 1044_teams.jpg. The referees' grey
+    # shirts get their own cluster here.
+    team_map: {team1: A, team2: B}

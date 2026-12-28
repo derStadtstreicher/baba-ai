@@ -1,0 +1,9 @@
+# Hall: VfL Stade (Staige camera). Reference coordinates are pixels of frame 0 of game 1080
+# (baba_stats/camera.py); they only hold for videos whose pan homographies use the same
+# reference frame.
+# Game hoops: median of the detector's hoop boxes mapped to reference coordinates
+# (conf > 0.3, 960 px), the three wall hoops excluded. rim_width in reference pixels.
+hoops:
+  - {name: left, side: -1, ref: [-74.0, 358.9], rim_width: 29}
+  - {name: right, side: 1, ref: [1235.3, 303.2], rim_width: 25}
+wall_hoops: [[31.9, 252.0], [586.4, 228.4], [1134.2, 203.1]]

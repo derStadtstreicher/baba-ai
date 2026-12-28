@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog behind the app icon on the home screen. -->
+<resources>
+    <string name="about_open">About BABA.AI</string>
+    <string name="about_responsible">Responsible</string>
+    <string name="about_version">Version</string>
+    <string name="about_close">Close</string>
+    <string name="about_fonts">Fonts</string>
+</resources>

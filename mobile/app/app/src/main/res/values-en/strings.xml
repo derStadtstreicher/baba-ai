@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BABA.AI</string>
+
+    <!-- general -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="confirm">Confirm</string>
+    <string name="save">Save</string>
+    <string name="undo">Undo</string>
+    <string name="home">Home</string>
+    <string name="away">Away</string>
+    <string name="unknown">unknown</string>
+
+    <!-- home -->
+    <string name="new_game">New game</string>
+    <string name="no_games">No games yet. “New game” sets up teams and rosters; then film and record the stats live.</string>
+    <string name="filmed">filmed</string>
+    <string name="delete_game_q">Delete game?</string>
+    <string name="delete_game_text">“%1$s” is deleted with its action log and stats. The videos stay in the gallery.</string>
+
+    <!-- import -->
+    <string name="import_events">Import pipeline events</string>
+    <string name="import_help">Pick an events file of the offline pipeline (&lt;game&gt;_events.jsonl) and, optionally, the scoresheet as CSV (columns team, player).</string>
+    <string name="pick_events">Pick events file (.jsonl)</string>
+    <string name="pick_roster">Pick roster CSV (optional)</string>
+    <string name="team_a_name">Team A (home)</string>
+    <string name="team_b_name">Team B (away)</string>
+    <string name="team1_is">The pipeline\'s colour group “team1” is</string>
+    <string name="create_game">Create game</string>
+
+    <!-- setup -->
+    <string name="edit_setup">Edit game</string>
+    <string name="game_title">Title</string>
+    <string name="game_date">Date (YYYY-MM-DD)</string>
+    <string name="home_team">Home team (A)</string>
+    <string name="away_team">Away team (B)</string>
+    <string name="team_name">Team name</string>
+    <string name="team_color">Jersey colour</string>
+    <string name="roster">Roster</string>
+    <string name="reuse_roster">Reuse roster</string>
+    <string name="roster_from">%1$d players · from %2$s</string>
+    <string name="video">Video</string>
+    <string name="frame_rate">Frame rate</string>
+    <string name="fps_value">%1$d fps</string>
+    <string name="fps_hint">1080p. 60 fps only where the camera supports it, otherwise 30 fps.</string>
+    <string name="segment_length">New video file every</string>
+    <string name="minutes_value">%1$d min</string>
+    <string name="record_audio">Record sound</string>
+    <string name="record_audio_hint">Needs the microphone permission. Without sound the files are a little smaller.</string>
+    <string name="save_setup">Save</string>
+
+    <!-- game -->
+    <string name="film_and_record">Film and record live stats</string>
+    <string name="back_to_filming">Back to the running recording</string>
+    <string name="export_title">Export game</string>
+    <string name="export_share">Share: events, action log, setup, video session</string>
+    <string name="show_add">Add an event</string>
+    <string name="hide_add">Hide add</string>
+    <string name="tab_log">Actions (%1$d)</string>
+    <string name="tab_box">Box score</string>
+    <string name="video_summary">Video %1$s · %2$d files</string>
+
+    <!-- shared sheets and lists -->
+    <string name="kind_made">made</string>
+    <string name="kind_missed">missed</string>
+    <string name="kind_shot">shot</string>
+    <string name="kind_rebound">rebound</string>
+    <string name="kind_assist">assist</string>
+    <string name="kind_turnover">turnover</string>
+    <string name="no_team">no team</string>
+    <string name="no_team_header">No team</string>
+    <string name="tag_by_hand">by hand</string>
+    <string name="tag_corrected">corrected</string>
+    <string name="tag_deleted">deleted</string>
+    <string name="tag_confirmed">confirmed</string>
+    <string name="tag_conf" formatted="false">conf %.2f</string>
+    <string name="ok_chip">OK?</string>
+    <string name="empty_log">No events yet.</string>
+    <string name="label_team">Team</string>
+    <string name="label_type">Type</string>
+    <string name="label_player">Player</string>
+    <string name="label_time">Time</string>
+    <string name="event_at" formatted="false">Event at %s</string>
+    <string name="deleted_suffix">" (deleted)"</string>
+    <string name="as_logged">As logged</string>
+    <string name="corrections_count" formatted="false">%d correction(s)</string>
+    <string name="deleted_hint">Deleted events stay in the log. Undo restores them.</string>
+    <string name="col_points">PTS</string>
+    <string name="team_total">Team</string>
+
+    <!-- filming -->
+    <string name="perm_title">Camera for live</string>
+    <string name="perm_camera">Camera: detects ball, hoops and players while you enter the stats. Only what you start with “Record” is saved as video. In “Picture” the last 30 seconds stay in memory so you can look at a scene again.</string>
+    <string name="perm_storage">Recording needs the storage permission: the videos are saved in Movies/BABA.AI.</string>
+    <string name="perm_notifications">Notifications: show that the recording keeps running in the background (optional).</string>
+    <string name="perm_private">Videos and stats stay on this phone. The app uploads nothing and has no internet access.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_settings">Open settings</string>
+    <string name="perm_denied_hint">Without the camera permission you can keep the stats without video. You can allow it in the settings at any time.</string>
+    <string name="stats_only">Stats only</string>
+    <string name="clock_previous_period">Back to the previous quarter</string>
+    <string name="clock_adjust">Clock %1$s s</string>
+    <string name="stop_filming">Stop recording</string>
+    <string name="stop_q">Stop recording?</string>
+    <string name="stop_text">For timeouts and halftime use “Pause”. After stopping, a new recording starts with a new file.</string>
+    <string name="storage_q">Low storage</string>
+    <string name="storage_text">The free storage lasts for about %1$d minutes of video; a game needs up to 120. Start anyway?</string>
+    <string name="start_anyway">Start anyway</string>
+    <string name="storage_left">%1$d min left</string>
+    <string name="segment_n">File %1$d</string>
+    <string name="camera_opening">Camera starting …</string>
+    <string name="camera_error_short">Camera error</string>
+    <string name="guide_show">Framing</string>
+    <string name="guide_hide">Framing off</string>
+    <string name="guide_text">Tripod at mid-height at the centre line.\nBoth hoops in view, near sideline at the bottom.</string>
+    <string name="swap_sides">Swap sides</string>
+    <string name="detection_loading">Detection starting …</string>
+    <string name="detection_unavailable">Detection is not possible with this camera</string>
+    <string name="who_made">%1$s made: who?</string>
+    <string name="who_missed">%1$s missed: who?</string>
+
+    <!-- notices -->
+    <string name="notice_storage_low">Storage is running low: less than 20 minutes of video left.</string>
+    <string name="notice_storage_stopped">Storage full: recording stopped. The files so far are saved.</string>
+    <string name="notice_storage_not_enough">Not enough storage for a whole game.</string>
+    <string name="notice_camera_error">The camera could not be opened. Is another app using it?</string>
+    <string name="notice_recording_error">The recording ended with an error. Please start it again.</string>
+    <string name="notice_fps_fallback">This camera cannot film at 60 fps; filming at 30 fps.</string>
+    <string name="notice_audio_off">Without the microphone permission the video has no sound.</string>
+
+    <!-- messages -->
+    <string name="msg_open_failed">Could not open %1$s.</string>
+    <string name="msg_imported">%1$d events imported, %2$d lines skipped.</string>
+    <string name="msg_import_failed">Import failed: %1$s</string>
+    <string name="msg_read_failed">Could not read the file: %1$s</string>
+    <string name="msg_nothing_to_undo">Nothing to undo.</string>
+    <string name="msg_other_game_recording">Another game is being filmed. Stop that recording first.</string>
+    <string name="msg_saved">Saved.</string>
+    <string name="msg_save_failed">Save failed: %1$s</string>
+
+    <!-- notification -->
+    <string name="notif_channel">Recording</string>
+    <string name="notif_channel_desc">Shows that the camera is filming a game.</string>
+    <string name="notif_camera_ready">Camera ready</string>
+    <string name="notif_recording">The game is being filmed</string>
+    <string name="notif_paused">Recording paused</string>
+
+    <!-- redesign: glyph menus, roster picker -->
+    <string name="game_section">Game</string>
+    <string name="reuse_short">Reuse</string>
+    <string name="roster_count">%1$d/%2$d</string>
+    <string name="roster_count_desc">%1$d of at most %2$d players</string>
+    <string name="roster_pick_numbers">Pick jersey numbers</string>
+    <string name="roster_numbers">Numbers</string>
+    <string name="roster_pick_title">Tap the jersey numbers</string>
+    <string name="roster_pick_hint">Tap up to %1$d numbers; tap again to remove one.</string>
+    <string name="roster_full_hint">Roster full: at most %1$d players. Deselect a number to pick another.</string>
+    <string name="roster_over_hint">More than %1$d players (older game). Please deselect numbers; new ones can be added after that.</string>
+    <string name="roster_empty_hint">No numbers yet. Tap “Numbers” and pick up to %1$d.</string>
+    <string name="roster_names_hint">Names are optional: tap a jersey.</string>
+    <string name="player_number_title">Number %1$d</string>
+    <string name="player_name">Name (optional)</string>
+    <string name="name_short">Name</string>
+    <string name="remove_player">Remove from the roster</string>
+    <string name="done">Done</string>
+    <string name="state_selected">on the roster</string>
+    <string name="state_not_selected">not on the roster</string>
+    <string name="decrease">Less</string>
+    <string name="increase">More</string>
+    <string name="import_short">Import</string>
+    <string name="setup_short">Setup</string>
+    <string name="save_file_short">File</string>
+    <string name="back_to_filming_short">To recording</string>
+    <string name="clock_menu">Clock and quarter</string>
+    <string name="correct">Correct</string>
+    <string name="shot_made_desc">%1$s made</string>
+    <string name="shot_missed_desc">%1$s missed</string>
+    <string name="tagline">Basketball Analytics In-Game</string>
+    <string name="go_live">Go Live</string>
+    <string name="live_game_title">Live %1$s</string>
+    <string name="other_number">Other number</string>
+    <string name="tap_to_edit">Tap to edit</string>
+    <string name="quarter_n">Quarter %1$d</string>
+    <string name="overtime_n">Overtime %1$d</string>
+    <string name="quarter_start">Start quarter %1$d</string>
+    <string name="quarter_finish">Finish quarter</string>
+    <string name="overtime_start">Start overtime</string>
+    <string name="overtime_finish">Finish overtime</string>
+    <string name="period_finished">%1$s finished</string>
+    <string name="next_quarter_start">Start next quarter</string>
+    <string name="end_game">End game</string>
+    <string name="quarter_reopen">Back into the quarter</string>
+    <string name="game_over">Game over</string>
+    <string name="game_continue">Continue the game</string>
+    <string name="to_box_score">To the box score</string>
+    <string name="end_game_q">End the game?</string>
+    <string name="end_game_text">You can still correct actions afterwards.</string>
+    <string name="end_game_text_filming">The video recording stops too. You can still correct actions afterwards.</string>
+
+    <!-- live stages, replay, order of the events -->
+    <string name="stage_live">Live</string>
+    <string name="stage_picture">Picture</string>
+    <string name="stage_recording">Record</string>
+    <string name="replay_open">Scene</string>
+    <string name="replay_empty">No scene in the buffer yet.</string>
+    <string name="replay_ago">−%1$d s</string>
+    <string name="replay_scene">Scene %1$d s ago</string>
+    <string name="replay_play">Play</string>
+    <string name="replay_pause">Pause</string>
+    <string name="replay_slow">Slow motion</string>
+    <string name="replay_enter">Enter / correct</string>
+    <string name="replay_close">To the game</string>
+    <string name="order_title">Order: %1$d of %2$d</string>
+    <string name="order_earlier">Earlier</string>
+    <string name="order_later">Later</string>
+    <string name="camera_settings">Camera settings</string>
+    <string name="clock_pause">Stop the clock</string>
+    <string name="clock_resume">Start the clock</string>
+    <string name="record_pause">Pause recording</string>
+    <string name="record_resume">Resume recording</string>
+</resources>

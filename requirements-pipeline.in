@@ -1,0 +1,15 @@
+# Pipeline dependencies (Linux, CUDA 12.6), installed in .venv. Lock: requirements-pipeline.txt
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+torchvision==0.29.1+cu126
+ultralytics==8.4.189
+numpy==2.5.2
+scipy==1.18.1
+opencv-python==5.0.0.93
+pandas
+pyarrow
+pyyaml==6.0.3
+lap==0.5.13
+filterpy==1.4.5
+scikit-learn
+pytest

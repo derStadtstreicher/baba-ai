@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Link to the privacy policy on the home screen (Google Play requires it in the app). -->
+<resources>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="privacy_url">https://tomatensalat.io/baba-ai/datenschutz/#de</string>
+    <string name="privacy_no_browser">Kein Browser gefunden. Adresse: %1$s</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_url">https://tomatensalat.io/baba-ai/datenschutz/#en</string>
+    <string name="privacy_no_browser">No browser found. Address: %1$s</string>
+</resources>

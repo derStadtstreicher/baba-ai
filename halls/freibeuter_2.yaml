@@ -1,0 +1,5 @@
+# Hall: Freibeuter's second home hall (game 1038 vs Wolfenbüttel): grey floor, wooden walls, high
+# camera (Staige, 1080p59). Board: small LED board above the left end wall, behind a truss
+# (eval/games/1038_board_template.png). Hoops and camera come from calibrate.py per game
+# (<game>_hall.yaml); this file gives only the hall-level settings.
+camera_mask: []     # no broadcaster overlay in this video
