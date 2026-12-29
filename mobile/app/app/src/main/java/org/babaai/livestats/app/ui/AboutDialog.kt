@@ -32,10 +32,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -52,11 +48,9 @@ fun AppIcon(size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
-/** Opened with the app icon on the home screen: app icon and club logo side by side, club, responsible organization, version, privacy policy, source code, font licences. */
+/** Opened with the app icon on the home screen: app icon and club logo side by side, club, responsible organization, version, privacy policy, source code. */
 @Composable
 fun AboutDialog(onClose: () -> Unit) {
-    var licences by remember { mutableStateOf(false) }
-    if (licences) FontLicences(onClose = { licences = false })
     AlertDialog(
         onDismissRequest = onClose,
         icon = {
@@ -76,12 +70,6 @@ fun AboutDialog(onClose: () -> Unit) {
                 AboutLine(stringResource(R.string.about_version), "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
                 PrivacyLink()
                 SourceCode()
-                Column {
-                    Text(stringResource(R.string.about_fonts), style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = { licences = true }, contentPadding = PaddingValues(0.dp),
-                        modifier = Modifier.testTag("font_licences")) { Text(stringResource(R.string.about_fonts_value)) }
-                }
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.about_close)) } },
@@ -103,7 +91,7 @@ private fun SourceCode() {
     val ctx = LocalContext.current
     val url = stringResource(R.string.about_source_url)
     val noBrowser = stringResource(R.string.privacy_no_browser, url)
-    Column {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(stringResource(R.string.about_source), style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(
@@ -117,22 +105,4 @@ private fun SourceCode() {
             contentPadding = PaddingValues(0.dp), modifier = Modifier.testTag("source_link"),
         ) { Text(url.removePrefix("https://"), textDecoration = TextDecoration.Underline) }
     }
-}
-
-/** The licence texts of the fonts, from assets/licenses. */
-@Composable
-private fun FontLicences(onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    val text = remember {
-        listOf("archivo-OFL.txt", "ibm-plex-sans-OFL.txt").joinToString("\n\n――――――――\n\n") { f ->
-            ctx.assets.open("licenses/$f").bufferedReader().use { it.readText().trim() }
-        }
-    }
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(stringResource(R.string.about_fonts)) },
-        text = { Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.verticalScroll(rememberScrollState())) },
-        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.about_close)) } },
-        modifier = Modifier.testTag("font_licences_dialog"),
-    )
 }

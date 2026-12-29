@@ -14,7 +14,7 @@ plugins {
 val playApplicationId = "baba.ai"
 
 // Raise versionCode by one for every upload to the Play Console.
-val appVersionCode = 13
+val appVersionCode = 14
 val appVersionName = "0.9.8"
 
 // ---- upload key (README.md, "Signing") ----------------------------------------------
