@@ -78,6 +78,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     var stage by mutableStateOf(if (prefs.getString(PREF_STAGE, null) == LiveStage.LIVE.name) LiveStage.LIVE else LiveStage.PICTURE)
         private set
+    /** framing help over the camera picture: off unless switched on (remembered) */
+    var showGuide by mutableStateOf(prefs.getBoolean(PREF_GUIDE, false))
+        private set
+
+    fun toggleGuide() {
+        showGuide = !showGuide
+        prefs.edit { putBoolean(PREF_GUIDE, showGuide) }
+    }
     /** the last seconds are being looked at again; events entered meanwhile belong to that scene */
     var replay by mutableStateOf<Replay?>(null)
         private set
@@ -364,5 +372,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         const val PREFS = "settings"
         const val PREF_STAGE = "stage"
+        const val PREF_GUIDE = "framing_guide"
     }
 }

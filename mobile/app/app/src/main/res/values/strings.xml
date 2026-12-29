@@ -119,6 +119,9 @@
     <string name="swap_sides">Seiten tauschen</string>
     <string name="detection_loading">Erkennung startet …</string>
     <string name="detection_unavailable">Erkennung mit dieser Kamera nicht möglich</string>
+    <string name="detect_ball">Ball</string>
+    <string name="detect_player">Spieler</string>
+    <string name="detect_hoop">Korb</string>
     <string name="who_made">%1$s getroffen: wer?</string>
     <string name="who_missed">%1$s verfehlt: wer?</string>
 

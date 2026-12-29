@@ -259,7 +259,6 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
     MessageHost(vm, host)
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var editing by remember { mutableStateOf<String?>(null) }
-    var showGuide by rememberSaveable { mutableStateOf(true) }
     /** the stage to go to once stopping the recording is confirmed */
     var confirmStop by remember { mutableStateOf<LiveStage?>(null) }
     val stage = when {
@@ -341,7 +340,6 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
             host.showSnackbar(ctx.getString(res))
         }
     }
-    LaunchedEffect(film.recording) { if (film.recording) showGuide = false }
 
     val box = g.session.boxScore()
     val pos = remember(now, v, film) { vm.positionNow() }
@@ -362,7 +360,7 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
             }
             // between the quarters the choice takes the middle of the picture
             val choosing = g.clock.stage == ClockStage.FINISHED || g.clock.stage == ClockStage.GAME_OVER
-            if (showGuide && !choosing && replay == null && stage != LiveStage.LIVE)
+            if (vm.showGuide && !film.recording && !choosing && replay == null && stage != LiveStage.LIVE)
                 FramingGuide(film.previewAspect ?: (16f / 9f), text = panel == null)
 
             val actions = QuarterActions(
@@ -426,8 +424,8 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
                     .background(Baba.Navy.copy(alpha = 0.92f), RoundedCornerShape(20.dp)).padding(10.dp)
                 when (val p = panel) {
                     null -> Unit
-                    LivePanel.CAMERA -> CameraPanel(film, zoom = stage != LiveStage.LIVE, guide = showGuide,
-                        onZoom = { vm.filming.setZoom(it) }, onGuide = { showGuide = !showGuide }, onSwap = { vm.leftHanded = !vm.leftHanded },
+                    LivePanel.CAMERA -> CameraPanel(film, zoom = stage != LiveStage.LIVE, guide = vm.showGuide,
+                        onZoom = { vm.filming.setZoom(it) }, onGuide = { vm.toggleGuide() }, onSwap = { vm.leftHanded = !vm.leftHanded },
                         modifier = Modifier.align(if (vm.leftHanded) Alignment.TopStart else Alignment.TopEnd).padding(top = 50.dp).then(beside))
                     else -> QuickAdd(g.setup, narrow = true, onAdd = { t, k, st, n -> vm.add(t, k, st, n) },
                         startTeam = if (p == LivePanel.ADD_A) TeamSide.A else TeamSide.B, onClose = { panel = null },

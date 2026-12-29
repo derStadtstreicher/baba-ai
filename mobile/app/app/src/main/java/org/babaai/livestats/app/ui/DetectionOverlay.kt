@@ -15,6 +15,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,7 +30,7 @@ import org.babaai.livestats.app.video.FilmPhase
 import org.babaai.livestats.app.video.FilmState
 import java.util.Locale
 
-/** ball orange, hoop lime, players thin white */
+/** ball orange, hoop yellow, players thin white; each box carries its class name */
 private fun boxColor(cls: Int): Color = when (cls) {
     DetectorModel.BALL -> Baba.Orange
     DetectorModel.HOOP -> Baba.Yellow
@@ -44,6 +47,13 @@ private fun boxColor(cls: Int): Color = when (cls) {
 @Composable
 fun DetectionLayer(previewAspect: Float?, modifier: Modifier = Modifier, filled: Boolean = false) {
     val frame by LiveDetections.frame.collectAsState()
+    val measurer = rememberTextMeasurer()
+    val names = mapOf(
+        DetectorModel.BALL to stringResource(R.string.detect_ball),
+        DetectorModel.PLAYER to stringResource(R.string.detect_player),
+        DetectorModel.HOOP to stringResource(R.string.detect_hoop),
+    )
+    val labelStyle = TextStyle(fontFamily = BabaFonts.Text, fontWeight = FontWeight.SemiBold, fontSize = 10.sp, color = Baba.Black)
     Canvas(modifier.fillMaxSize()) {
         val f = frame ?: return@Canvas
         val m = PreviewMapping(f.frameW, f.frameH, previewAspect, size.width, size.height)
@@ -59,6 +69,15 @@ fun DetectionLayer(previewAspect: Float?, modifier: Modifier = Modifier, filled:
                 if (filled) drawRect(c.copy(alpha = 0.35f), Offset(l, t), Size(w, h))
                 drawRect(c, Offset(l, t), Size(w, h), style = Stroke(stroke))
             }
+            // class name on a chip in the box colour, above the box (inside it at the top edge)
+            val label = measurer.measure(names[b.cls] ?: continue, labelStyle)
+            val pad = 3.dp.toPx()
+            val lw = label.size.width + 2 * pad
+            val lh = label.size.height.toFloat()
+            val lx = l.coerceIn(0f, (size.width - lw).coerceAtLeast(0f))
+            val ly = if (t - lh >= 0f) t - lh else t
+            drawRect(c, Offset(lx, ly), Size(lw, lh))
+            drawText(label, topLeft = Offset(lx + pad, ly))
         }
     }
 }

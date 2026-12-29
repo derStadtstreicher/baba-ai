@@ -209,8 +209,6 @@ abstract class StoreScreenshots(private val lang: String) {
         vm.goLive()
         LiveDetections.publish(DetectionFrame(found, 1280, 720, 0f, 0f, ""))
         show(vm) { Image(picture.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
-        // the framing help is for setting up the tripod
-        tap("camera_settings"); tap("guide"); tap("camera_settings")
         film(vm, phase)
         return vm
     }

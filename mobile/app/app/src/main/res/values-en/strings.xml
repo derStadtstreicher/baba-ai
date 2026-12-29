@@ -118,6 +118,9 @@
     <string name="swap_sides">Swap sides</string>
     <string name="detection_loading">Detection starting …</string>
     <string name="detection_unavailable">Detection is not possible with this camera</string>
+    <string name="detect_ball">Ball</string>
+    <string name="detect_player">Player</string>
+    <string name="detect_hoop">Rim</string>
     <string name="who_made">%1$s made: who?</string>
     <string name="who_missed">%1$s missed: who?</string>
 

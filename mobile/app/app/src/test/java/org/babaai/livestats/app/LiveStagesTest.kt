@@ -151,6 +151,19 @@ abstract class LiveStagesTest(private val size: String) {
         rule.onNodeWithTag("stage_RECORDING").assertIsNotEnabled()
     }
 
+    /** The framing help is off until switched on in the camera panel, and the choice is remembered. */
+    @Test
+    fun framingGuideIsOptIn() {
+        val vm = start()
+        val hint = app.getString(R.string.guide_text).lines().first()
+        rule.onNodeWithText(hint, substring = true).assertDoesNotExist()
+        tap("camera_settings"); tap("guide"); tap("camera_settings")
+        rule.onNodeWithText(hint, substring = true).assertIsDisplayed()
+        assertTrue(vm.showGuide && AppViewModel(app).showGuide)
+        tap("camera_settings"); tap("guide")
+        assertTrue(!AppViewModel(app).showGuide)
+    }
+
     /** The buttons have no text: a tap or holding one names it at the bottom, holding does nothing else. */
     @Test
     fun glyphsAreNamed() {
