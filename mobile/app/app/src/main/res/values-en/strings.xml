@@ -203,9 +203,10 @@
     <string name="end_game_text_filming">The video recording stops too. You can still correct actions afterwards.</string>
 
     <!-- live stages, replay, order of the events -->
-    <string name="stage_live">Live</string>
-    <string name="stage_picture">Picture</string>
-    <string name="stage_recording">Record</string>
+    <string name="stage_choose">Stage</string>
+    <string name="stage_live_text">Picture and detection, nothing is kept</string>
+    <string name="stage_buffer_text">plus up to 30 s to look back</string>
+    <string name="stage_recording_text">everything: video of the whole game and 30 s</string>
     <string name="replay_open">Scene</string>
     <string name="replay_empty">No scene in the buffer yet.</string>
     <string name="replay_ago">−%1$d s</string>

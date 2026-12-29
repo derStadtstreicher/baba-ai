@@ -242,7 +242,7 @@ private fun PermissionRationale(
 @Composable
 private fun PermLine(icon: ImageVector, text: String) {
     Row(verticalAlignment = Alignment.Top) {
-        Icon(icon, null, tint = Baba.Yellow, modifier = Modifier.size(24.dp))
+        Icon(icon, null, tint = Baba.Pink, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(12.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium)
     }
@@ -276,7 +276,7 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     val record: () -> Unit = {
-        vm.showStage(LiveStage.PICTURE)
+        vm.showStage(LiveStage.BUFFER)
         // the file's orientation is fixed at its start: take the current one (90 or 270)
         view.display?.rotation?.let { vm.filming.setRotation(it) }
         if (vm.filming.enoughForGame()) vm.filming.startRecording() else confirmLowStorage = true
@@ -349,18 +349,18 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
             val standIn = LocalPreviewStandIn.current
             when {
                 replay != null -> ReplayPicture(replay)
-                stage == LiveStage.LIVE -> Box(Modifier.fillMaxSize().background(Baba.Navy))
+                !withCamera -> Box(Modifier.fillMaxSize().background(Baba.Navy))
                 standIn != null -> standIn()
                 else -> CameraPreview(vm)
             }
-            if (stage != LiveStage.LIVE && replay == null) DetectionLayer(film.previewAspect)
+            if (withCamera && replay == null) DetectionLayer(film.previewAspect)
             if (replay != null && !replay.entering) {
                 ReplayControls(replay, onLive = { vm.closeReplay() }, modifier = Modifier.align(Alignment.BottomCenter))
                 return@Box
             }
             // between the quarters the choice takes the middle of the picture
             val choosing = g.clock.stage == ClockStage.FINISHED || g.clock.stage == ClockStage.GAME_OVER
-            if (vm.showGuide && !film.recording && !choosing && replay == null && stage != LiveStage.LIVE)
+            if (withCamera && vm.showGuide && !film.recording && !choosing && replay == null)
                 FramingGuide(film.previewAspect ?: (16f / 9f), text = panel == null)
 
             val actions = QuarterActions(
@@ -372,9 +372,6 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
             // a tap beside an open panel closes it
             if (panel != null) Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { panel = null } })
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
-                // without the picture the whole court fits between the buttons, both hoops visible
-                if (withCamera && stage == LiveStage.LIVE && !choosing)
-                    DetectionLayer(null, Modifier.padding(horizontal = 80.dp), filled = true)
                 // ---- score, clock, recording: one slim bar over the ceiling of the hall ----
                 Column(Modifier.align(Alignment.TopCenter).padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -398,22 +395,27 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
                     RecentRail(vm, onEdit = { panel = null; editing = it })
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (stage != LiveStage.LIVE && replay == null) RailIcon(Icons.Default.Replay30, stringResource(R.string.replay_open),
-                            onClick = { panel = null; vm.openReplay() }, modifier = Modifier.testTag("replay_open"), tint = Baba.Yellow)
+                            onClick = { panel = null; vm.openReplay() }, modifier = Modifier.testTag("replay_open"), tint = Baba.Pink)
                         RailIcon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.undo), onClick = { vm.undo() },
-                            modifier = Modifier.testTag("undo"), tint = Baba.Pink, enabled = g.session.canUndo())
+                            modifier = Modifier.testTag("undo"), tint = Baba.Yellow, enabled = g.session.canUndo())
                     }
                 }
                 Column(rail.align(addSide), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceBetween) {
-                    RailIcon(Icons.Default.PhotoCamera, stringResource(R.string.camera_settings), modifier = Modifier.testTag("camera_settings"),
-                        onClick = { panel = if (panel == LivePanel.CAMERA) null else LivePanel.CAMERA })
-                    StageSwitch(stage, canRecord = !withCamera || film.canRecord, onPick = { panel = null; pickStage(it) })
+                    // camera settings sit on the stage button, both in the middle of the free space above the jerseys
+                    Spacer(Modifier)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        RailIcon(Icons.Default.PhotoCamera, stringResource(R.string.camera_settings), modifier = Modifier.testTag("camera_settings"),
+                            onClick = { panel = if (panel == LivePanel.CAMERA) null else LivePanel.CAMERA })
+                        StageButton(stage, open = panel == LivePanel.STAGE,
+                            onClick = { panel = if (panel == LivePanel.STAGE) null else LivePanel.STAGE })
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         TeamSide.entries.forEach { side ->
                             val p = if (side == TeamSide.A) LivePanel.ADD_A else LivePanel.ADD_B
                             val t = g.setup.team(side)
                             RailButton("+ " + t.name, onClick = { panel = if (panel == p) null else p }, size = 62.dp, shape = RoundedCornerShape(18.dp),
                                 modifier = Modifier.testTag("quickadd_team_$side"),
-                                border = BorderStroke(2.dp, if (panel == p) Baba.Yellow else Color.White.copy(alpha = 0.55f))) {
+                                border = BorderStroke(2.dp, if (panel == p) Baba.Pink else Color.White.copy(alpha = 0.55f))) {
                                 JerseyGlyph("+", Color(t.color), 46.dp)
                             }
                         }
@@ -424,7 +426,9 @@ private fun FilmOverlayScreen(vm: AppViewModel, withCamera: Boolean) {
                     .background(Baba.Navy.copy(alpha = 0.92f), RoundedCornerShape(20.dp)).padding(10.dp)
                 when (val p = panel) {
                     null -> Unit
-                    LivePanel.CAMERA -> CameraPanel(film, zoom = stage != LiveStage.LIVE, guide = vm.showGuide,
+                    LivePanel.STAGE -> StageMenu(stage, canRecord = !withCamera || film.canRecord, onPick = { panel = null; pickStage(it) },
+                        modifier = Modifier.align(if (vm.leftHanded) Alignment.TopStart else Alignment.TopEnd).padding(top = 50.dp).then(beside))
+                    LivePanel.CAMERA -> CameraPanel(film, zoom = withCamera, guide = vm.showGuide,
                         onZoom = { vm.filming.setZoom(it) }, onGuide = { vm.toggleGuide() }, onSwap = { vm.leftHanded = !vm.leftHanded },
                         modifier = Modifier.align(if (vm.leftHanded) Alignment.TopStart else Alignment.TopEnd).padding(top = 50.dp).then(beside))
                     else -> QuickAdd(g.setup, narrow = true, onAdd = { t, k, st, n -> vm.add(t, k, st, n) },
@@ -509,7 +513,7 @@ private fun CameraPreview(vm: AppViewModel) {
  */
 @Composable
 private fun BoxScope.FramingGuide(aspect: Float, text: Boolean) {
-    val guide = Baba.Yellow.copy(alpha = 0.8f)
+    val guide = Baba.Pink.copy(alpha = 0.8f)
     // over the picture only, not over the edges beside it
     Canvas(Modifier.align(Alignment.Center).aspectRatio(aspect, matchHeightConstraintsFirst = true)) {
         val w = size.width
@@ -547,7 +551,7 @@ private fun ScoreBox(name: String, score: Int, color: Color, jerseyFirst: Boolea
 }
 
 /** What can be open beside the glyphs of the live screen. */
-private enum class LivePanel { CAMERA, ADD_A, ADD_B }
+private enum class LivePanel { CAMERA, STAGE, ADD_A, ADD_B }
 
 /** Zoom, framing help and the side of the buttons: only open while they are needed. */
 @Composable
@@ -558,7 +562,7 @@ private fun CameraPanel(
         if (zoom) ZoomRow(film, onZoom)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (zoom) RailIcon(if (guide) Icons.Default.GridOff else Icons.Default.GridOn, stringResource(if (guide) R.string.guide_hide else R.string.guide_show),
-                onClick = onGuide, modifier = Modifier.testTag("guide"), container = Baba.NavyHighest, tint = if (guide) Baba.Yellow else Baba.White)
+                onClick = onGuide, modifier = Modifier.testTag("guide"), container = Baba.NavyHighest, tint = if (guide) Baba.Pink else Baba.White)
             RailIcon(Icons.Default.SwapHoriz, stringResource(R.string.swap_sides), onClick = onSwap, modifier = Modifier.testTag("swap_sides"), container = Baba.NavyHighest)
         }
     }
@@ -581,7 +585,7 @@ private fun RecordControls(
             val storage = stringResource(R.string.storage_left, film.secondsLeft / 60)
             val seg = film.segmentIndex?.let { stringResource(R.string.segment_n, it + 1) } ?: ""
             Text("$seg $storage".trim(), fontSize = 10.sp, lineHeight = 12.sp,
-                color = if (film.storageLevel == StorageBudget.Level.OK) Baba.Muted else Baba.Pink)
+                color = if (film.storageLevel == StorageBudget.Level.OK) Baba.Muted else Baba.Yellow)
         }
         when (film.phase) {
             FilmPhase.READY -> Unit
@@ -648,7 +652,7 @@ private fun ZoomRow(film: FilmState, onZoom: (Float) -> Unit) {
 @Composable
 private fun SmallChip(text: String, selected: Boolean = false, onClick: () -> Unit) {
     Box(
-        Modifier.defaultMinSize(minWidth = 56.dp, minHeight = 48.dp).background(if (selected) Baba.Yellow else Baba.NavyHighest, RoundedCornerShape(24.dp))
+        Modifier.defaultMinSize(minWidth = 56.dp, minHeight = 48.dp).background(if (selected) Baba.Pink else Baba.NavyHighest, RoundedCornerShape(24.dp))
             .clickable(onClick = onClick).padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = if (selected) Baba.Black else Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false) }

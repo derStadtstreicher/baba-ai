@@ -73,10 +73,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var statsOnly by mutableStateOf(false)
     private val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     /**
-     * What the live screen shows when nothing is recorded: [LiveStage.LIVE] or [LiveStage.PICTURE]
-     * (remembered). A recording never starts by itself, so it is not remembered.
+     * The live screen's stage when nothing is recorded: [LiveStage.LIVE] or [LiveStage.BUFFER]. Not
+     * remembered: the screen always opens in [LiveStage.LIVE] (picture on, nothing kept).
      */
-    var stage by mutableStateOf(if (prefs.getString(PREF_STAGE, null) == LiveStage.LIVE.name) LiveStage.LIVE else LiveStage.PICTURE)
+    var stage by mutableStateOf(LiveStage.LIVE)
         private set
     /** framing help over the camera picture: off unless switched on (remembered) */
     var showGuide by mutableStateOf(prefs.getBoolean(PREF_GUIDE, false))
@@ -95,31 +95,34 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (FrameAnalysis.analyzer == null) FrameAnalysis.analyzer = LiveDetector(getApplication())
         // a recording still running in this process (the activity was closed): reopen it
         filming.state.value.gameId?.takeIf { filming.state.value.recording }?.let { id ->
-            runCatching { repo.load(id) }.onSuccess { game = it; screen = Screen.FILM; stage = LiveStage.PICTURE }
+            runCatching { repo.load(id) }.onSuccess { game = it; screen = Screen.FILM; stage = LiveStage.BUFFER }
         }
     }
 
     fun go(s: Screen) {
         if (s == Screen.HOME) {
             game?.let { repo.save(it) }
-            if (!filming.state.value.recording) game = null
+            if (!filming.state.value.recording) {
+                game = null
+                stage = LiveStage.LIVE
+            }
             games = repo.list()
         }
         screen = s
     }
 
-    /** Opens the live screen in the stage used last (picture at most); it never records by itself. */
+    /** Opens the live screen in [LiveStage.LIVE] (unless a recording runs); it never records by itself. */
     fun goLive() {
         statsOnly = false
+        if (!filming.state.value.recording) showStage(LiveStage.LIVE)
         go(Screen.FILM)
     }
 
-    /** Live without or with the picture. Without it nothing of the picture is kept, also not the last seconds. */
+    /** Live without or with the last seconds. In [LiveStage.LIVE] nothing of the picture is kept. */
     fun showStage(s: LiveStage) {
-        stage = if (s == LiveStage.LIVE) LiveStage.LIVE else LiveStage.PICTURE
-        prefs.edit { putString(PREF_STAGE, stage.name) }
+        stage = if (s == LiveStage.LIVE) LiveStage.LIVE else LiveStage.BUFFER
         if (stage == LiveStage.LIVE) replay = null
-        filming.setBuffering(stage == LiveStage.PICTURE)
+        filming.setBuffering(stage == LiveStage.BUFFER)
     }
 
     fun openReplay() {
@@ -331,7 +334,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         filming.prepare(FilmTarget(g.setup.id, folderName(g.setup), g.setup.video, repo.loadSession(g.setup.id)))
         filming.onStopped = null
-        filming.setBuffering(stage == LiveStage.PICTURE)
+        filming.setBuffering(stage == LiveStage.BUFFER)
         FilmingService.start(getApplication(), g.setup.video.audio)
     }
 
@@ -371,7 +374,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val PREFS = "settings"
-        const val PREF_STAGE = "stage"
         const val PREF_GUIDE = "framing_guide"
     }
 }

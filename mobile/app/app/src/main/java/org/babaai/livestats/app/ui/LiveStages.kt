@@ -1,6 +1,11 @@
 package org.babaai.livestats.app.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.material.icons.filled.Replay30
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +31,6 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.SlowMotionVideo
-import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -53,31 +57,65 @@ import kotlinx.coroutines.delay
 import org.babaai.livestats.app.R
 import org.babaai.livestats.app.video.ReplayFrame
 
-/** The three stages of the live screen; each adds something to the one before. The log and the clock run through all of them. */
-enum class LiveStage(val label: Int) {
-    /** the detected objects, no picture; nothing of the picture is kept */
-    LIVE(R.string.stage_live),
-    /** the camera picture with the objects; the last 30 s are kept in memory for the replay */
-    PICTURE(R.string.stage_picture),
+/**
+ * The three stages of the live screen; each adds something to the one before. The camera picture
+ * and the detected objects are always shown; the log and the clock run through all of them.
+ * The screen always opens in [LIVE].
+ */
+enum class LiveStage(val label: Int, val text: Int) {
+    /** picture and objects; nothing of the picture is kept */
+    LIVE(R.string.stage_live, R.string.stage_live_text),
+    /** the last 30 s at most are kept in memory for the replay */
+    BUFFER(R.string.stage_buffer, R.string.stage_buffer_text),
     /** the same, and the game is saved as video */
-    RECORDING(R.string.stage_recording),
+    RECORDING(R.string.stage_recording, R.string.stage_recording_text),
 }
 
-/** Live - Picture - Recording, one below the other: one tap changes the stage at any time. */
+private fun LiveStage.icon(): ImageVector = when (this) {
+    LiveStage.LIVE -> Icons.Default.Sensors
+    LiveStage.BUFFER -> Icons.Default.Replay30
+    LiveStage.RECORDING -> Icons.Default.FiberManualRecord
+}
+
+/** Shows the current stage; a tap opens [StageMenu]. */
 @Composable
-fun StageSwitch(current: LiveStage, canRecord: Boolean, onPick: (LiveStage) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.background(RAIL, RoundedCornerShape(24.dp)).selectableGroup()) {
+fun StageButton(current: LiveStage, open: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val rec = current == LiveStage.RECORDING
+    val label = stringResource(current.label)
+    RailButton(stringResource(R.string.stage_choose) + ": " + label, onClick, modifier.testTag("stage_button"),
+        size = 62.dp, shape = RoundedCornerShape(20.dp), container = if (rec) Baba.Orange else Baba.Pink,
+        border = if (open) BorderStroke(2.dp, Baba.White) else null) {
+        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(current.icon(), null, tint = Baba.Black, modifier = Modifier.size(22.dp))
+            Text(label, color = Baba.Black, fontFamily = BabaFonts.Headline, fontSize = 17.sp, lineHeight = 18.sp)
+        }
+    }
+}
+
+/** LIVE - 30s - REC with one line each; one tap changes the stage. */
+@Composable
+fun StageMenu(current: LiveStage, canRecord: Boolean, onPick: (LiveStage) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.width(300.dp).selectableGroup().testTag("stage_menu"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         LiveStage.entries.forEach { st ->
             val sel = st == current
             val rec = st == LiveStage.RECORDING
-            RailIcon(when (st) {
-                LiveStage.LIVE -> Icons.Default.Sensors
-                LiveStage.PICTURE -> Icons.Default.Videocam
-                LiveStage.RECORDING -> Icons.Default.FiberManualRecord
-            }, stringResource(st.label), onClick = { onPick(st) }, modifier = Modifier.testTag("stage_${st.name}"), size = 46.dp,
-                container = if (!sel) Color.Transparent else if (rec) Baba.Orange else Baba.Yellow,
-                tint = if (sel) Baba.Black else if (rec) Baba.Orange else Baba.White,
-                enabled = !rec || canRecord || sel, selected = sel)
+            val enabled = !rec || canRecord || sel
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (sel) (if (rec) Baba.Orange else Baba.Pink) else Color.Transparent)
+                    .selectable(sel, enabled = enabled, onClick = { onPick(st) }).testTag("stage_${st.name}")
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                val fg = when {
+                    sel -> Baba.Black
+                    !enabled -> Baba.Muted.copy(alpha = 0.5f)
+                    rec -> Baba.Orange
+                    else -> Baba.White
+                }
+                Text(stringResource(st.label), color = fg, fontFamily = BabaFonts.Headline, fontSize = 21.sp, modifier = Modifier.width(48.dp))
+                Text(stringResource(st.text), color = if (sel) Baba.Black else if (enabled) Baba.Muted else Baba.Muted.copy(alpha = 0.5f),
+                    fontSize = 13.sp, lineHeight = 16.sp)
+            }
         }
     }
 }
@@ -139,7 +177,7 @@ fun ReplayControls(r: Replay, onLive: () -> Unit, modifier: Modifier = Modifier)
                     r.playing = !r.playing
                 }, container = Baba.NavyHighest, content = Baba.White, modifier = Modifier.testTag("replay_play"))
             GlyphButton(Icons.Default.SlowMotionVideo, stringResource(R.string.replay_slow), onClick = { r.slow = !r.slow },
-                container = Baba.NavyHighest, content = if (r.slow) Baba.Yellow else Baba.White)
+                container = Baba.NavyHighest, content = if (r.slow) Baba.Pink else Baba.White)
             Spacer(Modifier.weight(1f))
             Button(onClick = { r.playing = false; r.entering = true }, shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.height(52.dp).testTag("replay_enter")) {
@@ -155,9 +193,9 @@ fun ReplayControls(r: Replay, onLive: () -> Unit, modifier: Modifier = Modifier)
 @Composable
 fun ReplaySceneBar(r: Replay, onLive: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.background(Baba.Panel, RoundedCornerShape(24.dp)).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.replay_scene, r.secondsAgo), color = Baba.Yellow, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+        Text(stringResource(R.string.replay_scene, r.secondsAgo), color = Baba.Pink, fontSize = 14.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.clickable { r.entering = false }.padding(vertical = 14.dp, horizontal = 4.dp))
-        RailIcon(Icons.Default.Close, stringResource(R.string.replay_close), onLive, Modifier.testTag("replay_close"), container = Color.Transparent, tint = Baba.Pink)
+        RailIcon(Icons.Default.Close, stringResource(R.string.replay_close), onLive, Modifier.testTag("replay_close"), container = Color.Transparent, tint = Baba.Yellow)
     }
 }
 
@@ -165,7 +203,7 @@ fun ReplaySceneBar(r: Replay, onLive: () -> Unit, modifier: Modifier = Modifier)
 private fun BackToLive(onLive: () -> Unit) {
     Button(onClick = onLive, shape = RoundedCornerShape(16.dp), modifier = Modifier.height(52.dp).testTag("replay_close"),
         contentPadding = PaddingValues(horizontal = 16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Baba.Pink, contentColor = Baba.Black)) {
+        colors = ButtonDefaults.buttonColors(containerColor = Baba.Yellow, contentColor = Baba.Black)) {
         Icon(Icons.Default.Close, null); Spacer(Modifier.width(6.dp))
         Text(stringResource(R.string.replay_close), fontWeight = FontWeight.Bold, maxLines = 1)
     }

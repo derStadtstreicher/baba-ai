@@ -205,7 +205,6 @@ abstract class StoreScreenshots(private val lang: String) {
         val vm = vmWithGame(all.filter { it.t <= upTo })
         val g = vm.game!!
         g.clock = clockAt(upTo + 12).start(System.currentTimeMillis())
-        vm.showStage(LiveStage.PICTURE)
         vm.goLive()
         LiveDetections.publish(DetectionFrame(found, 1280, 720, 0f, 0f, ""))
         show(vm) { Image(picture.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
@@ -249,10 +248,10 @@ abstract class StoreScreenshots(private val lang: String) {
         film(vm, FilmPhase.RECORDING)
         capture("04_recording", jpeg = true)
         walk("recording")
-        tap("stage_LIVE"); walk("stop")
+        tap("stage_button"); tap("stage_LIVE"); walk("stop")
         rule.onNodeWithText(str(R.string.cancel)).performClick()
         film(vm, FilmPhase.READY)
-        tap("stage_LIVE")
+        tap("stage_button")
         capture("02_live")
         walk("live")
     }
@@ -261,6 +260,7 @@ abstract class StoreScreenshots(private val lang: String) {
     @Config(qualifiers = "+w915dp-h412dp-land")
     fun s03_replay() {
         val vm = live(FilmPhase.READY)
+        vm.showStage(LiveStage.BUFFER); settle()
         fillReplay(vm)
         tap("replay_open")
         vm.replay!!.playing = false

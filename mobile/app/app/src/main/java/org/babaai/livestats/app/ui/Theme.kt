@@ -17,7 +17,7 @@ import org.babaai.livestats.app.R
 
 /**
  * The FREIBEUTER design (store/design/freibeuter/README.md, "In the app"): night blue background,
- * yellow main buttons, pink second colour, orange ball. The app stays dark, the panels lie on the
+ * pink main buttons, yellow second colour, orange ball. The app stays dark, the panels lie on the
  * camera picture; the team colours from the setup mark the teams.
  */
 object Baba {
@@ -28,12 +28,12 @@ object Baba {
     val NavyHigh = Color(0xFF21325F)
     val NavyHighest = Color(0xFF2B3D70)
     val Outline = Color(0xFF4A5B8C)
-    /** main buttons, black text */
-    val Yellow = Color(0xFFF3FF6B)
     /** second colour, black text */
+    val Yellow = Color(0xFFF3FF6B)
+    /** main buttons, black text */
     val Pink = Color(0xFFFDD8FE)
     val Orange = Color(0xFFFD9151)
-    /** only as an area with white or yellow text, never as text on night blue */
+    /** only as an area with white or pink text, never as text on night blue */
     val Blue = Color(0xFF2547FF)
     /** only as an area with white text, never as text on night blue */
     val Purple = Color(0xFF7A06D5)
@@ -50,12 +50,12 @@ object Baba {
 }
 
 private val scheme = darkColorScheme(
-    primary = Baba.Yellow,
+    primary = Baba.Pink,
     onPrimary = Baba.Black,
     primaryContainer = Baba.Blue,
-    onPrimaryContainer = Baba.Yellow,
+    onPrimaryContainer = Baba.Pink,
     inversePrimary = Baba.Blue,
-    secondary = Baba.Pink,
+    secondary = Baba.Yellow,
     onSecondary = Baba.Black,
     secondaryContainer = Baba.Purple,
     onSecondaryContainer = Baba.White,
@@ -69,7 +69,7 @@ private val scheme = darkColorScheme(
     onSurface = Baba.White,
     surfaceVariant = Baba.NavyHigh,
     onSurfaceVariant = Baba.Muted,
-    surfaceTint = Baba.Yellow,
+    surfaceTint = Baba.Pink,
     inverseSurface = Baba.White,
     inverseOnSurface = Baba.Navy,
     error = Baba.Error,

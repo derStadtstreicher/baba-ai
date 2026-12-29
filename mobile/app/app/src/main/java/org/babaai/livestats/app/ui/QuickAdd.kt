@@ -44,8 +44,8 @@ import org.babaai.livestats.ui.common.ShotGlyph
 fun shotLabel(st: ShotType) = st.json
 
 /**
- * Adds an event in three taps: team tile -> shot tile (1 / 2 / 3, made = lime disc,
- * missed = crossed pink ring) -> jersey. [narrow]: the live screen, where the team was already
+ * Adds an event in three taps: team tile -> shot tile (1 / 2 / 3, made = pink disc,
+ * missed = crossed yellow ring) -> jersey. [narrow]: the live screen, where the team was already
  * tapped ([startTeam]) and the panel only opens for the entry ([onClose]): glyphs without text,
  * 4 jerseys per row.
  */

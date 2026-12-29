@@ -77,11 +77,11 @@ fun QuarterControls(c: GameClock, now: Long, act: QuarterActions) {
     when (c.stage) {
         ClockStage.READY -> RailIcon(Icons.Default.PlayArrow,
             if (c.isOvertime) stringResource(R.string.overtime_start) else stringResource(R.string.quarter_start, c.period),
-            act.start, Modifier.testTag("quarter_start"), container = Baba.Yellow, tint = Baba.Black)
+            act.start, Modifier.testTag("quarter_start"), container = Baba.Pink, tint = Baba.Black)
         ClockStage.PLAYING -> {
             if (c.running) RailIcon(Icons.Default.Pause, stringResource(R.string.clock_pause), act.pause, Modifier.testTag("quarter_pause"), container = Color.Transparent)
             else RailIcon(Icons.Default.PlayArrow, stringResource(R.string.clock_resume), act.start, Modifier.testTag("quarter_resume"),
-                container = Baba.Yellow, tint = Baba.Black, enabled = !c.isExpiredAt(now))
+                container = Baba.Pink, tint = Baba.Black, enabled = !c.isExpiredAt(now))
             RailIcon(Icons.Default.Flag, stringResource(if (c.isOvertime) R.string.overtime_finish else R.string.quarter_finish),
                 act.finish, Modifier.testTag("quarter_finish"), container = Color.Transparent)
         }
@@ -101,17 +101,17 @@ fun QuarterChoice(c: GameClock, tied: Boolean, canLeave: Boolean, act: QuarterAc
         Text(if (over) stringResource(R.string.game_over) else stringResource(R.string.period_finished, periodName(c)),
             color = Baba.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
         val wide = Modifier.fillMaxWidth()
-        if (over) FlowButton(Icons.Default.BarChart, stringResource(R.string.to_box_score), "to_box_score", Baba.Yellow, wide,
+        if (over) FlowButton(Icons.Default.BarChart, stringResource(R.string.to_box_score), "to_box_score", Baba.Pink, wide,
             enabled = canLeave, onClick = act.boxScore)
         else {
             // the likely next step is highlighted: next quarter, then overtime on a tie, else the end
             val next = c.canStartNextQuarter
             FlowButton(Icons.Default.SkipNext, stringResource(R.string.next_quarter_start), "next_quarter",
-                if (next) Baba.Yellow else Baba.NavyHighest, wide, enabled = next, onClick = act.nextQuarter)
+                if (next) Baba.Pink else Baba.NavyHighest, wide, enabled = next, onClick = act.nextQuarter)
             FlowButton(Icons.Default.MoreTime, stringResource(R.string.overtime_start), "overtime_start",
-                if (!next && tied) Baba.Yellow else Baba.NavyHighest, wide, onClick = act.overtime)
+                if (!next && tied) Baba.Pink else Baba.NavyHighest, wide, onClick = act.overtime)
             FlowButton(Icons.Default.SportsScore, stringResource(R.string.end_game), "end_game",
-                if (!next && !tied) Baba.Yellow else Baba.NavyHighest, wide, onClick = act.endGame)
+                if (!next && !tied) Baba.Pink else Baba.NavyHighest, wide, onClick = act.endGame)
         }
         TextButton(onClick = act.reopen, modifier = Modifier.height(48.dp).testTag("quarter_reopen")) {
             Icon(Icons.AutoMirrored.Filled.Undo, null, tint = Baba.Muted, modifier = Modifier.size(18.dp))
@@ -124,7 +124,7 @@ fun QuarterChoice(c: GameClock, tied: Boolean, canLeave: Boolean, act: QuarterAc
 @Composable
 fun CornerTimer(c: GameClock, now: Long, act: QuarterActions) {
     var menu by remember { mutableStateOf(false) }
-    val fg = if (c.running) Baba.Yellow else Baba.White
+    val fg = if (c.running) Baba.Pink else Baba.White
     Box {
         Row(
             Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
@@ -157,7 +157,7 @@ private fun FlowButton(
     icon: ImageVector, label: String, tag: String, container: Color = Baba.NavyHighest,
     modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit,
 ) {
-    val content = if (container == Baba.Yellow) Baba.Black else Baba.White
+    val content = if (container == Baba.Pink) Baba.Black else Baba.White
     Button(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(14.dp),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
         colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content,

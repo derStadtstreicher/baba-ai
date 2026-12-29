@@ -79,7 +79,7 @@ fun ShotTile(
     Surface(
         onClick = onClick, shape = RoundedCornerShape(16.dp),
         color = if (made) Baba.NavyHighest else Baba.NavyHigh,
-        border = BorderStroke(1.5.dp, if (made) Baba.Yellow.copy(alpha = 0.7f) else Baba.Pink.copy(alpha = 0.6f)),
+        border = BorderStroke(1.5.dp, if (made) Baba.Pink.copy(alpha = 0.7f) else Baba.Yellow.copy(alpha = 0.6f)),
         modifier = modifier.height(height).semantics { contentDescription = description; role = Role.Button },
     ) {
         Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
@@ -113,11 +113,11 @@ fun TeamTile(name: String, color: Color, onClick: () -> Unit, modifier: Modifier
     }
 }
 
-/** Header of a setup section: icon in a lime disc and a title. */
+/** Header of a setup section: icon in a pink disc and a title. */
 @Composable
 fun SectionTitle(icon: ImageVector, title: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(32.dp).background(Baba.Yellow, CircleShape), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(32.dp).background(Baba.Pink, CircleShape), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = Baba.Black, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(10.dp))

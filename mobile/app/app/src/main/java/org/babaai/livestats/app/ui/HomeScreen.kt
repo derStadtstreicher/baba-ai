@@ -124,14 +124,14 @@ fun HomeScreen(vm: AppViewModel) {
                     onClick = { vm.goLiveNow() },
                     icon = { Icon(Icons.Default.Bolt, null, modifier = Modifier.size(28.dp)) },
                     text = { Text(stringResource(R.string.go_live), fontSize = 17.sp, fontWeight = FontWeight.Bold) },
-                    containerColor = Baba.Pink, contentColor = Baba.Black,
+                    containerColor = Baba.Yellow, contentColor = Baba.Black,
                     modifier = Modifier.height(64.dp).testTag("go_live"),
                 )
                 ExtendedFloatingActionButton(
                     onClick = { vm.newGameDraft("", "") },
                     icon = { Icon(Icons.Default.Add, null, modifier = Modifier.size(28.dp)) },
                     text = { Text(stringResource(R.string.new_game), fontSize = 17.sp, fontWeight = FontWeight.Bold) },
-                    containerColor = Baba.Yellow, contentColor = Baba.Black,
+                    containerColor = Baba.Pink, contentColor = Baba.Black,
                     modifier = Modifier.height(64.dp),
                 )
             }

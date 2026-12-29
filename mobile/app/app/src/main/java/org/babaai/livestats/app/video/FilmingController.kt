@@ -115,7 +115,7 @@ class FilmingController(private val context: Context, private val persist: (Stri
     val replay = ReplayBuffer()
     @Volatile private var buffering = false
 
-    /** Keeps the last seconds for the replay (stage "picture" and above). Off: what was kept is dropped at once. */
+    /** Keeps the last seconds for the replay (stage 30s and REC). Off: what was kept is dropped at once. */
     fun setBuffering(on: Boolean) {
         buffering = on
         if (!on) replay.clear()

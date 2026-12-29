@@ -30,22 +30,21 @@ import org.babaai.livestats.app.video.FilmPhase
 import org.babaai.livestats.app.video.FilmState
 import java.util.Locale
 
-/** ball orange, hoop yellow, players thin white; each box carries its class name */
+/** ball orange, hoop pink, players thin white; each box carries its class name */
 private fun boxColor(cls: Int): Color = when (cls) {
     DetectorModel.BALL -> Baba.Orange
-    DetectorModel.HOOP -> Baba.Yellow
+    DetectorModel.HOOP -> Baba.Pink
     else -> Baba.White
 }
 
 /**
  * The detector's boxes over the camera preview (same size as the `PreviewView`, which shows
  * the preview stream FIT_CENTER). [previewAspect]: upright width / height of the preview
- * stream ([FilmState.previewAspect]); the mapping is [PreviewMapping]. [filled]: there is no
- * picture behind the boxes (stage "live"), so they are drawn as solid shapes. Draws nothing until the
+ * stream ([FilmState.previewAspect]); the mapping is [PreviewMapping]. Draws nothing until the
  * first analysed frame.
  */
 @Composable
-fun DetectionLayer(previewAspect: Float?, modifier: Modifier = Modifier, filled: Boolean = false) {
+fun DetectionLayer(previewAspect: Float?, modifier: Modifier = Modifier) {
     val frame by LiveDetections.frame.collectAsState()
     val measurer = rememberTextMeasurer()
     val names = mapOf(
@@ -64,11 +63,7 @@ fun DetectionLayer(previewAspect: Float?, modifier: Modifier = Modifier, filled:
             val w = m.x(b.right) - l
             val h = m.y(b.bottom) - t
             val stroke = if (b.cls == DetectorModel.PLAYER) 1.dp.toPx() else 2.5.dp.toPx()
-            if (filled && b.cls == DetectorModel.BALL) drawCircle(c, maxOf(w, h, 10.dp.toPx()) / 2, Offset(l + w / 2, t + h / 2))
-            else {
-                if (filled) drawRect(c.copy(alpha = 0.35f), Offset(l, t), Size(w, h))
-                drawRect(c, Offset(l, t), Size(w, h), style = Stroke(stroke))
-            }
+            drawRect(c, Offset(l, t), Size(w, h), style = Stroke(stroke))
             // class name on a chip in the box colour, above the box (inside it at the top edge)
             val label = measurer.measure(names[b.cls] ?: continue, labelStyle)
             val pad = 3.dp.toPx()

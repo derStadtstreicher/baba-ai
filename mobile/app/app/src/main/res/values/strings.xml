@@ -204,9 +204,13 @@
     <string name="end_game_text_filming">Die Videoaufnahme wird auch beendet. Aktionen kannst du danach weiter korrigieren.</string>
 
     <!-- live stages, replay, order of the events -->
-    <string name="stage_live">Live</string>
-    <string name="stage_picture">Bild</string>
-    <string name="stage_recording">Aufnahme</string>
+    <string name="stage_live" translatable="false">LIVE</string>
+    <string name="stage_buffer" translatable="false">30s</string>
+    <string name="stage_recording" translatable="false">REC</string>
+    <string name="stage_choose">Stufe</string>
+    <string name="stage_live_text">Bild und Erkennung, nichts wird gespeichert</string>
+    <string name="stage_buffer_text">dazu bis zu 30 s zum Nachsehen</string>
+    <string name="stage_recording_text">alles: Video vom ganzen Spiel und 30 s</string>
     <string name="replay_open">Szene</string>
     <string name="replay_empty">Noch keine Szene im Puffer.</string>
     <string name="replay_ago">−%1$d s</string>

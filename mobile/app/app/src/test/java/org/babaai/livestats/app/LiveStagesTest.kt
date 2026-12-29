@@ -119,36 +119,53 @@ abstract class LiveStagesTest(private val size: String) {
         for (i in 0..250) app.filming.replay.add(now - 25_000 + i * 100L, jpg)
     }
 
+    private fun pick(stage: LiveStage) { tap("stage_button"); tap("stage_${stage.name}") }
+
     @Test
     fun stagesKeepTheLog() {
         val vm = start()
-        rule.onNodeWithTag("stage_PICTURE").assertIsSelected()
+        assertEquals(LiveStage.LIVE, vm.stage)
+        rule.onNodeWithTag("replay_open").assertDoesNotExist()
         shot("1-picture")
+        tap("stage_button")
+        rule.onNodeWithTag("stage_LIVE").assertIsSelected()
+        shot("2-live")
+        tap("stage_button")
+        rule.onNodeWithTag("stage_menu").assertDoesNotExist()
         basket("Tim")
+
+        // 30s keeps the last seconds for the replay, LIVE drops them
+        pick(LiveStage.BUFFER)
         fillBuffer()
         assertTrue(app.filming.replay.size > 0)
-        tap("stage_LIVE")
-        rule.onNodeWithTag("stage_LIVE").assertIsSelected()
+        rule.onNodeWithTag("replay_open").assertIsDisplayed()
+        pick(LiveStage.LIVE)
         assertEquals("no picture is kept in stage live", 0, app.filming.replay.size)
         rule.onNodeWithTag("replay_open").assertDoesNotExist()
-        shot("2-live")
         basket("Ali")
         assertEquals(4, vm.game!!.score(org.babaai.livestats.model.TeamSide.A))
 
         // a recording runs: leaving it asks first, then goes to the stage tapped
         film(FilmPhase.RECORDING)
+        tap("stage_button")
         rule.onNodeWithTag("stage_RECORDING").assertIsSelected()
         shot("3-recording")
         tap("stage_LIVE")
-        rule.onNodeWithTag("stage_RECORDING").assertIsSelected()
+        assertTrue("still recording until confirmed", app.filming.state.value.recording)
         tap("stop_confirm")
         film(FilmPhase.READY)
-        rule.onNodeWithTag("stage_LIVE").assertIsSelected()
+        assertEquals(LiveStage.LIVE, vm.stage)
         assertEquals(4, vm.game!!.score(org.babaai.livestats.model.TeamSide.A))
-        // remembered for the next start
-        assertEquals(LiveStage.LIVE, AppViewModel(app).stage)
         film(FilmPhase.OPENING)
+        tap("stage_button")
         rule.onNodeWithTag("stage_RECORDING").assertIsNotEnabled()
+        tap("stage_button")
+
+        // not remembered: leaving the screen or a new start opens LIVE again
+        vm.showStage(LiveStage.BUFFER)
+        assertEquals(LiveStage.LIVE, AppViewModel(app).stage)
+        vm.go(org.babaai.livestats.app.ui.Screen.HOME)
+        assertEquals(LiveStage.LIVE, vm.stage)
     }
 
     /** The framing help is off until switched on in the camera panel, and the choice is remembered. */
@@ -195,6 +212,7 @@ abstract class LiveStagesTest(private val size: String) {
     @Test
     fun eventFromTheReplayBelongsToItsScene() {
         val vm = start()
+        pick(LiveStage.BUFFER)
         tap("replay_open") // nothing yet
         assertNull(vm.replay)
         fillBuffer()

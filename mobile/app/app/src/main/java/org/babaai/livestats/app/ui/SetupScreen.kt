@@ -219,8 +219,8 @@ private fun TeamTile(side: TeamSide, label: String, team: TeamSetup, onClick: ()
                 color = if (team.name.isBlank()) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface)
             RosterCounter(players.size)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Edit, null, tint = Baba.Yellow, modifier = Modifier.size(16.dp))
-                Text(" " + stringResource(R.string.tap_to_edit), color = Baba.Yellow, fontSize = 12.sp)
+                Icon(Icons.Default.Edit, null, tint = Baba.Pink, modifier = Modifier.size(16.dp))
+                Text(" " + stringResource(R.string.tap_to_edit), color = Baba.Pink, fontSize = 12.sp)
             }
         }
     }
@@ -266,13 +266,13 @@ private fun ChoiceRow(icon: androidx.compose.ui.graphics.vector.ImageVector, lab
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 34.dp)) { chips() }
 }
 
-/** Counter "7/12": lime while there is room, orange when full, red above the limit. */
+/** Counter "7/12": pink while there is room, orange when full, red above the limit. */
 @Composable
 fun RosterCounter(count: Int, modifier: Modifier = Modifier) {
     val bg = when {
         count > Roster.MAX_PLAYERS -> MaterialTheme.colorScheme.error
         count == Roster.MAX_PLAYERS -> Baba.Orange
-        else -> Baba.Yellow
+        else -> Baba.Pink
     }
     val desc = stringResource(R.string.roster_count_desc, count, Roster.MAX_PLAYERS)
     Text(stringResource(R.string.roster_count, count, Roster.MAX_PLAYERS), color = Baba.Black, fontWeight = FontWeight.Black,
@@ -324,7 +324,7 @@ private fun TeamCard(
                 val cd = stringResource(R.string.team_color)
                 Surface(
                     onClick = { onTeam(team.copy(color = c)) }, shape = CircleShape, color = cc,
-                    border = BorderStroke(if (sel) 3.dp else 1.dp, if (sel) Baba.Yellow else Color.White.copy(alpha = 0.35f)),
+                    border = BorderStroke(if (sel) 3.dp else 1.dp, if (sel) Baba.Pink else Color.White.copy(alpha = 0.35f)),
                     modifier = Modifier.size(48.dp).semantics { contentDescription = cd; selected = sel },
                 ) {
                     if (sel) Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.Check, null, tint = onColor(cc)) }
@@ -345,8 +345,8 @@ private fun TeamCard(
                     .semantics { contentDescription = pickDesc; role = Role.Button },
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Icon(if (players.isEmpty()) Icons.Default.Add else Icons.Default.Edit, null, tint = Baba.Yellow, modifier = Modifier.size(28.dp))
-                    Text(stringResource(R.string.roster_numbers), color = Baba.Yellow, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Icon(if (players.isEmpty()) Icons.Default.Add else Icons.Default.Edit, null, tint = Baba.Pink, modifier = Modifier.size(28.dp))
+                    Text(stringResource(R.string.roster_numbers), color = Baba.Pink, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

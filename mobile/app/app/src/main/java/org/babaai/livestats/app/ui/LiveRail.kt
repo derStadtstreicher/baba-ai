@@ -65,7 +65,7 @@ val LocalButtonHint = staticCompositionLocalOf { ButtonHint() }
 fun BoxScope.ButtonHintLine(hint: ButtonHint) {
     LaunchedEffect(hint.count) { delay(1800); hint.clear() }
     hint.text?.let {
-        Text(it, color = Baba.Yellow, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(it, color = Baba.Pink, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp)
                 .background(Baba.Navy, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 6.dp).testTag("button_hint"))
     }

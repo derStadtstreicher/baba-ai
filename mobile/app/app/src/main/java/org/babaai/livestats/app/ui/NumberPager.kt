@@ -67,7 +67,7 @@ private fun NumberChip(n: Int, selected: Boolean, enabled: Boolean, color: Color
     Surface(
         onClick = onClick, enabled = enabled, shape = RoundedCornerShape(12.dp),
         color = if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = if (enabled) 1f else 0.35f),
-        border = if (selected) BorderStroke(2.dp, Baba.Yellow) else null,
+        border = if (selected) BorderStroke(2.dp, Baba.Pink) else null,
         modifier = modifier.height(height).semantics { stateDescription = stateText; this.selected = selected },
     ) {
         Box(contentAlignment = Alignment.Center) {
