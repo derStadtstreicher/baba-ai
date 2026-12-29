@@ -36,6 +36,10 @@ PyTorch training weights stay private: they show or describe identifiable player
 minors. The tests use synthetic court drawings instead of real game frames
 (`mobile/app/app/src/test/resources/screenshots/`).
 
+Action recognition data: [SpaceJam](https://github.com/simonefrancia/SpaceJam) by Simone Francia
+(about 32,560 labelled basketball examples). Not included here; please download it from the original
+repository.
+
 ## Licence
 
 GNU Affero General Public License v3.0, see `LICENSE`. The detector is trained with Ultralytics
