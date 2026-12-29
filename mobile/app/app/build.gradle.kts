@@ -14,8 +14,8 @@ plugins {
 val playApplicationId = "baba.ai"
 
 // Raise versionCode by one for every upload to the Play Console.
-val appVersionCode = 11
-val appVersionName = "0.9.7"
+val appVersionCode = 12
+val appVersionName = "0.9.8"
 
 // ---- upload key (README.md, "Signing") ----------------------------------------------
 // keystore.properties (storeFile, storePassword, keyAlias, keyPassword) lives outside the

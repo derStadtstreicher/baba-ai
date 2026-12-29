@@ -9,4 +9,6 @@
     <string name="about_by_club" translatable="false">by FREIBEUTER 2010 e.V.</string>
     <string name="about_fonts">Schriften</string>
     <string name="about_fonts_value" translatable="false">Archivo, IBM Plex Sans (SIL Open Font License 1.1)</string>
+    <string name="about_source">Quellcode (GNU AGPL 3.0)</string>
+    <string name="about_source_url" translatable="false">https://github.com/derStadtstreicher/baba-ai</string>
 </resources>

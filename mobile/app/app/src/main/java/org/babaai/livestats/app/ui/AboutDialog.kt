@@ -1,5 +1,9 @@
 package org.babaai.livestats.app.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 import org.babaai.livestats.app.BuildConfig
 import org.babaai.livestats.app.R
@@ -45,7 +50,7 @@ fun AppIcon(size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
-/** Opened with the app icon on the home screen: club, responsible organization, version, privacy policy, font licences. */
+/** Opened with the app icon on the home screen: club, responsible organization, version, privacy policy, source code, font licences. */
 @Composable
 fun AboutDialog(onClose: () -> Unit) {
     var licences by remember { mutableStateOf(false) }
@@ -65,6 +70,7 @@ fun AboutDialog(onClose: () -> Unit) {
                 AboutLine(stringResource(R.string.about_responsible), stringResource(R.string.about_organization))
                 AboutLine(stringResource(R.string.about_version), "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
                 PrivacyLink()
+                SourceCode()
                 Column {
                     Text(stringResource(R.string.about_fonts), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -83,6 +89,28 @@ private fun AboutLine(label: String, value: String) {
     Column {
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+/** Where the source code is published (AGPL-3.0 requires the offer to users of the app). */
+@Composable
+private fun SourceCode() {
+    val ctx = LocalContext.current
+    val url = stringResource(R.string.about_source_url)
+    val noBrowser = stringResource(R.string.privacy_no_browser, url)
+    Column {
+        Text(stringResource(R.string.about_source), style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(
+            onClick = {
+                try {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(ctx, noBrowser, Toast.LENGTH_LONG).show()
+                }
+            },
+            contentPadding = PaddingValues(0.dp), modifier = Modifier.testTag("source_link"),
+        ) { Text(url.removePrefix("https://"), textDecoration = TextDecoration.Underline) }
     }
 }
 

@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -22,7 +23,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The app icon on the home screen opens organization, version and the privacy policy, which Google Play requires in the app. */
+/** The app icon on the home screen opens organization, version, the privacy policy, which Google Play requires in the app,
+ * and the source code link the AGPL requires. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 abstract class PrivacyLinkTest(private val lang: String) {
@@ -44,6 +46,8 @@ abstract class PrivacyLinkTest(private val lang: String) {
         val i = shadowOf(rule.activity).nextStartedActivity
         assertEquals(Intent.ACTION_VIEW, i.action)
         assertEquals("https://tomatensalat.io/baba-ai/datenschutz/#$lang", i.dataString)
+        rule.onNodeWithTag("source_link").performScrollTo().assertIsDisplayed().performClick()
+        assertEquals("https://github.com/derStadtstreicher/baba-ai", shadowOf(rule.activity).nextStartedActivity.dataString)
     }
 
     private fun vm() = AppViewModel(ApplicationProvider.getApplicationContext<LiveStatsApp>())
