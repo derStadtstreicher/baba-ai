@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -37,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 import org.babaai.livestats.app.BuildConfig
@@ -50,23 +52,26 @@ fun AppIcon(size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
-/** Opened with the app icon on the home screen: club, responsible organization, version, privacy policy, source code, font licences. */
+/** Opened with the app icon on the home screen: app icon and club logo side by side, club, responsible organization, version, privacy policy, source code, font licences. */
 @Composable
 fun AboutDialog(onClose: () -> Unit) {
     var licences by remember { mutableStateOf(false) }
     if (licences) FontLicences(onClose = { licences = false })
     AlertDialog(
         onDismissRequest = onClose,
-        icon = { AppIcon(72.dp) },
+        icon = {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("about_logos")) {
+                AppIcon(72.dp)
+                Spacer(Modifier.width(16.dp))
+                Image(painterResource(R.drawable.freibeuter_logo), null, Modifier.size(72.dp))
+            }
+        },
         title = { Text(stringResource(R.string.app_name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("about_club")) {
-                    Image(painterResource(R.drawable.freibeuter_logo), null, Modifier.size(64.dp))
-                    Spacer(Modifier.width(12.dp))
-                    Text(stringResource(R.string.about_by_club), color = Baba.Orange, fontFamily = BabaFonts.Name,
-                        fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, lineHeight = 19.sp)
-                }
+                Text(stringResource(R.string.about_by_club), color = Baba.Orange, fontFamily = BabaFonts.Name,
+                    fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, lineHeight = 19.sp,
+                    textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("about_club"))
                 AboutLine(stringResource(R.string.about_responsible), stringResource(R.string.about_organization))
                 AboutLine(stringResource(R.string.about_version), "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
                 PrivacyLink()
